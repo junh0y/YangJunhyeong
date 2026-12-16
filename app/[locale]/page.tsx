@@ -4,6 +4,7 @@ import Image from "next/image";
 import { getContent, isLocale } from "@/data";
 
 import Footer from "@/components/Footer";
+import UpRightIcon from "@/components/icons/UpRightIcon";
 import DetailButton from "@/components/DetailButton";
 
 import KR from '@/public/logos/KR.png';
@@ -26,12 +27,11 @@ export default async function Home({
       <section className="section mobile">
         <h2 className="name">{profile.name}</h2>
         <p className="role">{profile.title}</p>
-
-              <div className="languages">
-        <Link
-          href="/ko"
-          hrefLang="ko"
-        >
+        <div className="languages">
+          <Link
+            href="/ko"
+            hrefLang="ko"
+          >
           <Image src={KR} width={24} height={16} alt="Korean" />
         </Link>
         <Link href="/en" hrefLang="en">
@@ -50,11 +50,28 @@ export default async function Home({
       <section id="experience" className="section">
         <h2>{sections.experience}</h2>
         {experiences.map((item) => (
-          <div key={item.company} className="description">
+          <div
+            key={item.company}
+            className="description"
+          >
+            {item.link ? (
+            <Link
+              href={item.link}
+              className="company"
+              target="_blank"
+              rel="noreferrer"
+              aria-label={item.company}
+            >
+              <Image src={item.logo} width={36} height={36} alt={item.company} />
+              <h3>{item.company}</h3>
+              <UpRightIcon size={20} />
+            </Link>
+            ) : (
             <div className="company">
               <Image src={item.logo} width={36} height={36} alt={item.company} />
               <h3>{item.company}</h3>
             </div>
+            )}
             <div className="info">
               <p>{item.period}</p>    
               <p>{item.role}</p>
@@ -82,10 +99,24 @@ export default async function Home({
         <h2>{sections.projects}</h2>
         {projects.map((item) => (
           <div key={item.name} className="description">
+            {item.link ? (
+            <Link
+              href={item.link}
+              className="company"
+              target="_blank"
+              rel="noreferrer"
+              aria-label={item.name}
+            >
+              <Image src={item.logo} width={36} height={36} alt={item.name} />
+              <h3>{item.name}</h3>
+              <UpRightIcon size={20} />
+            </Link>
+            ) : (
             <div className="company">
               <Image src={item.logo} width={36} height={36} alt={item.name} />
               <h3>{item.name}</h3>
             </div>
+            )}
             <div className="info">
               <p>{item.period}</p>    
               <p>{item.role}</p>
