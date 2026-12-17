@@ -5,10 +5,9 @@ export default function UpRightIcon({ size = 24 }: { size?: number }) {
       width={size}
       height={size}
       fill="currentColor"
-      viewBox="0 0 24 24"  
-      transform="scale(-1,1)"
+      viewBox="0 0 24 24"
     >
-      <path d="M11.84 4.94a.55.55 0 0 0-.39-.94H4v7.45c0 .49.59.73.94.39L7.68 9.1l10.61 10.61 1.41-1.41L9.09 7.68l2.74-2.74Z"></path>
+      <path d="m12.16 4.94 2.74 2.74L4.29 18.29 5.7 19.7 16.31 9.09l2.74 2.74c.35.35.94.1.94-.39V3.99h-7.45c-.49 0-.73.59-.39.94Z"/>
     </svg>
   );
 }
